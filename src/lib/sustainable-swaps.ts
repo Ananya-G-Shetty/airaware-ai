@@ -1,0 +1,53 @@
+import { SustainableSwap, LifestyleType } from '@/types';
+
+export const SUSTAINABLE_SWAPS: SustainableSwap[] = [
+  {
+    id: 'short-commute-car',
+    title: 'Short Distance Neighborhood Commutes (< 3 km)',
+    currentChoice: 'Solo car driving for quick grocery or school trips',
+    betterAlternative: 'Brisk walking with particulate mask, bicycle, or neighborhood electric rickshaw/shuttle',
+    reason: 'Cold car engines run rich during the first few kilometers, producing 3x more toxic unburned hydrocarbons and CO than warm engines.',
+    environmentalBenefit: 'Eliminates direct local tailpipe emissions completely and reduces neighborhood street congestion.',
+    exposureReduction: 'Saves the driver from being trapped in slow-moving traffic queues where cabin pollution levels can exceed outdoor air.',
+  },
+  {
+    id: 'office-commute',
+    title: 'Peak-Hour Work Commute',
+    currentChoice: 'Solo personal vehicle or cab during 8:30 AM & 6:00 PM congestion',
+    betterAlternative: 'Metro rail, rapid transit bus, or organized office carpool with recirculating cabin air',
+    reason: 'Mass transit transports 30 to 80 times more passengers per unit of road space and energy consumed than private automobiles.',
+    environmentalBenefit: 'Substantially reduces per-capita urban greenhouse gases and regional NOx emissions.',
+    exposureReduction: 'Underground metro lines provide cleaner air than crawling along ground-level highway exhaust corridors.',
+    applicableLifestyles: ['working_professional', 'student'],
+  },
+  {
+    id: 'morning-cardio',
+    title: 'Outdoor Cardiovascular Exercise on Smoggy Days',
+    currentChoice: 'Strenuous outdoor road running or cycling at 7:00 AM',
+    betterAlternative: 'Indoor bodyweight workouts, gym session, or walking in a dense botanical park between 1:00 PM – 3:30 PM',
+    reason: 'Athletes inhale 10x to 20x more air volume per minute during aerobic exercise, driving ultrafine toxic particulates deep into the bloodstream.',
+    environmentalBenefit: 'Reduces private vehicle trips to distant running parks during peak morning hours.',
+    exposureReduction: 'Avoids breathing directly into the most concentrated nocturnal smog layer trapped by winter temperature inversions.',
+    applicableLifestyles: ['fitness_enthusiast', 'student', 'working_professional'],
+  },
+  {
+    id: 'household-cooking',
+    title: 'Winter Household Cooking & Heating',
+    currentChoice: 'Unvented open gas flame cooking and wood/coal space warming',
+    betterAlternative: 'Electric induction cooktop and radiant electric room heaters with door draft stoppers',
+    reason: 'Biomass and unvented gas combustion generate heavy carbon monoxide, volatile organics, and fine soot directly into family breathing zones.',
+    environmentalBenefit: 'Eliminates toxic residential smoke plumes that contribute heavily to localized winter neighborhood smog.',
+    exposureReduction: 'Prevents acute indoor spike of particulate matter that frequently exceeds 300 µg/m³ during unvented cooking.',
+    applicableLifestyles: ['family_with_children', 'senior_citizen'],
+  },
+  {
+    id: 'waste-management',
+    title: 'Garden Leaves & Household Waste Disposal',
+    currentChoice: 'Piling and burning dry autumn leaves or garden trimmings in the backyard',
+    betterAlternative: 'Mulching, home composting bin, or municipal green-waste recycling collection',
+    reason: 'Smoldering dry foliage produces dense plumes of toxic furans, dioxins, and acrid black carbon that choke residential lanes.',
+    environmentalBenefit: 'Converts organic matter into nutrient-rich soil humus while preventing tons of particulate matter from entering the air.',
+    exposureReduction: 'Protects immediate neighbors, elderly relatives, and children from breathing highly irritating carcinogenic smoke.',
+    applicableLifestyles: ['family_with_children', 'senior_citizen'],
+  },
+];
