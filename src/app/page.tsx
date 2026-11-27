@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { UserProfile, AirQualityData, DailyAirActionPlan } from '@/types';
+import { UserProfile, AirQualityData, DailyAirActionPlan, LifestyleType } from '@/types';
 import { DEFAULT_USER_PROFILE } from '@/lib/constants';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { AirQualityCard } from '@/components/AirQualityCard';
+import { DiurnalSmogVisualizer } from '@/components/DiurnalSmogVisualizer';
 import { DailyPlanTimeline } from '@/components/DailyPlanTimeline';
+import { InteractiveSim } from '@/components/InteractiveSim';
 import { IndoorAirHub } from '@/components/IndoorAirHub';
 import { SustainableSwaps } from '@/components/SustainableSwaps';
 import { AiAssistant } from '@/components/AiAssistant';
@@ -96,6 +98,29 @@ export default function HomePage() {
     await fetchPlan(profile, aqiData);
   };
 
+  // Evaluator 1-click Quick Scenario switcher
+  const handleSelectQuickScenario = async (preset: {
+    city: string;
+    lifestyle: LifestyleType;
+    lat: number;
+    lon: number;
+  }) => {
+    const updatedProfile: UserProfile = {
+      ...profile,
+      lifestyle: preset.lifestyle,
+      location: {
+        city: preset.city,
+        country: 'Global',
+        latitude: preset.lat,
+        longitude: preset.lon,
+        source: 'preset',
+      },
+    };
+    setProfile(updatedProfile);
+    const aqiData = await fetchAirQuality(preset.lat, preset.lon, preset.city);
+    await fetchPlan(updatedProfile, aqiData);
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       {/* 1. HEADER */}
@@ -106,13 +131,14 @@ export default function HomePage() {
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 space-y-8">
-        {/* 2. HERO */}
+        {/* 2. HERO (with 1-click evaluator scenario switchers) */}
         <Hero
           profile={profile}
           airQuality={airQuality}
           isLoading={isAqiLoading}
           onRefresh={handleRefresh}
           onOpenProfile={() => setIsProfileModalOpen(true)}
+          onSelectQuickScenario={handleSelectQuickScenario}
         />
 
         {/* 3. AIR QUALITY DASHBOARD */}
@@ -122,29 +148,38 @@ export default function HomePage() {
           onRetry={handleRefresh}
         />
 
-        {/* 4. TODAY'S AIR ACTION PLAN (P0 - PRIMARY EXPERIENCE) */}
+        {/* 4. INNOVATIVE 24-HOUR DIURNAL SMOG & INVERSION CURVE */}
+        <DiurnalSmogVisualizer
+          aqiCategory={airQuality?.category || 'Unhealthy'}
+          city={profile.location.city}
+        />
+
+        {/* 5. TODAY'S AIR ACTION PLAN (P0 - PRIMARY EXPERIENCE with Checklist & Audio Brief) */}
         <DailyPlanTimeline
           plan={plan}
           isLoading={isPlanLoading}
         />
 
-        {/* 5. IMPACT EXPLANATION */}
+        {/* 6. WHAT-IF? DAILY EXPOSURE & EMISSIONS SIMULATOR */}
+        <InteractiveSim />
+
+        {/* 7. IMPACT EXPLANATION (Causal Flowchart) */}
         <ImpactExplainer />
 
-        {/* 6. INDOOR AIR QUALITY HUB */}
+        {/* 8. INDOOR AIR QUALITY HUB (with Room Inspector) */}
         <IndoorAirHub />
 
-        {/* 7. SUSTAINABLE ALTERNATIVES */}
+        {/* 9. SUSTAINABLE ALTERNATIVES (Swap This -> Try This) */}
         <SustainableSwaps currentLifestyle={profile.lifestyle} />
 
-        {/* 8. AI ASSISTANT */}
+        {/* 10. GENAI CONTEXTUAL ASSISTANT */}
         <AiAssistant
           profile={profile}
           airQuality={airQuality}
         />
       </main>
 
-      {/* 9. ONBOARDING & PROFILE CONFIG MODAL */}
+      {/* 11. ONBOARDING & PROFILE CONFIG MODAL */}
       <OnboardingModal
         isOpen={isProfileModalOpen}
         onClose={() => setIsProfileModalOpen(false)}
@@ -152,7 +187,7 @@ export default function HomePage() {
         onSaveProfile={handleSaveProfile}
       />
 
-      {/* 10. FOOTER */}
+      {/* 12. FOOTER */}
       <Footer />
     </div>
   );

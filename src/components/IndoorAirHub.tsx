@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { INDOOR_AIR_HACKS } from '@/lib/indoor-hacks';
 import { IndoorHack } from '@/types';
 import { Home, CheckCircle, XCircle, HelpCircle, Shield, Wind } from 'lucide-react';
+import { RoomInspector } from './RoomInspector';
 
 export const IndoorAirHub: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -57,6 +58,9 @@ export const IndoorAirHub: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Interactive Room-by-Room Navigator */}
+      <RoomInspector />
 
       {/* Grid of Hacks */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

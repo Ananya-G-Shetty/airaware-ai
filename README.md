@@ -25,8 +25,9 @@ $$\text{Location + Lifestyle} \longrightarrow \text{Air Context} \longrightarrow
 ```
 +-----------------------------------------------------------------------------------+
 |                                  USER INTERFACE                                   |
-|   Header (Location/Profile) • Hero • AQI Dashboard • Daily Timeline Plan          |
-|   Cleaner Air Indoors Hub • Sustainable Swaps • Impact Explainer • GenAI Chat     |
+|   Header (Location/Profile) • Hero • AQI Dashboard • 24h Diurnal Smog Curve       |
+|   Daily Timeline Plan (Checklist & Spoken Brief) • What-If? Impact Simulator      |
+|   Cleaner Air Indoors (Room Inspector) • Sustainable Swaps • GenAI Context Chat   |
 +-----------------------------------------+-----------------------------------------+
                                           |
                                           v
@@ -49,130 +50,98 @@ $$\text{Location + Lifestyle} \longrightarrow \text{Air Context} \longrightarrow
 
 ---
 
-## 3. Key Features
+## 3. Key Innovative Features
 
-### A. Personalized Onboarding & Setup
-- **City Selection**: Instant presets for smog hotspots (New Delhi, Beijing, London, New York, Paris, etc.).
-- **Privacy-First Geolocation**: Optional browser coordinates with explicit user permission, truncated to protect neighborhood privacy.
-- **Lifestyle Personas**: Working Professional, Family with Children, Senior Citizen, Student, Fitness Enthusiast, Outdoor Worker.
-- **Routine Customization**: Commute mode, outdoor physical activity, cooking habits, and respiratory sensitivities.
+### A. 24-Hour Diurnal Smog & Solar Lift Curve (Atmospheric Inversion Visualizer)
+- Winter smog is strongly governed by boundary-layer physics: nocturnal cooling creates a low thermal inversion lid trapping soot at ground level, while midday solar radiation heats the surface, initiating vertical convective buoyancy.
+- An interactive hourly scrubber allows users to click any hour of the day (e.g., 8 AM vs. 2 PM) to inspect instantaneous inversion intensity, ambient risk, and real-time operational advice.
 
-### B. Human-Understandable Air Quality Dashboard
-- **Never fabricates data**: Clearly flags live sensor telemetry vs. calibrated seasonal simulations (`🟢 Live Sensor Network` vs `🟡 Calibrated Simulation`).
-- **Understandable Language**: Replaces confusing raw index numbers with clear operational guidance (e.g., *"Air conditions are currently unfavorable for prolonged outdoor activity"*).
-- **Time Windows**: Highlights the best outdoor window (solar thermal lift) and highest risk window (temperature inversion trap).
+### B. What-If? Daily Exposure & Emissions Simulator
+- Interactive aerosol mechanics playground allowing users to toggle daily choices:
+  - *Commute Mode* (Solo Car vs. Carpool vs. Metro Rail vs. Masked Walk)
+  - *Exercise Timing* (Dawn Road Jog vs. Midday Park Walk vs. Indoor Circuit)
+  - *Kitchen Energy* (Unvented Gas vs. Gas with Range Hood vs. Electric Induction)
+  - *Window Strategy* (Dawn Open vs. Midday Solar Airing vs. Sealed with HEPA)
+- Displays live recalculations of **Personal Inhaled PM2.5 Dose Reduction** (up to -95%) and **Household Direct Emissions Cut** (up to -100%).
 
-### C. Personalized Daily Air Action Plan (Primary Experience)
-Structured timeline covering **Morning**, **Afternoon**, and **Evening**:
-- **Recommended Action**: Concrete, practical guidance (e.g. *"Shift cardiovascular exercise indoors; delay errands until midday sunlight"*).
-- **Why It Matters**: Atmospheric science behind nocturnal smog traps and particulate deposition.
-- **Sustainable Alternative**: Low-emission alternatives (e.g. electric induction cooking, metro transit, indoor bodyweight circuits).
-- **Direct Impact Breakdown**: Direct causality: **Your Choice $\rightarrow$ Immediate Effect $\rightarrow$ Environmental & Health Benefit**.
+### C. Room-by-Room Clean Air Inspector
+- Embedded in the **Cleaner Air Indoors Hub**:
+  - 🍳 **Kitchen**: Isolating $NO_2$ combustion fumes and cooking aerosols.
+  - 🛏️ **Bedroom Sanctuary**: Strategic HEPA placement for 7-8 hours of nighttime lung recovery.
+  - 🛋️ **Living Room & Windows**: Solar ventilation timing and damp microfiber dusting over dry sweeping.
+  - 🚪 **Entryway & Thresholds**: Stack-effect door sweeps and entryway dust-drop protocols.
 
-### D. Cleaner Air Indoors Hub
-Dedicated section categorizing practical indoor hacks:
-- **Ventilation Timing**: Opening windows during peak solar convection (1:00 PM – 3:30 PM); sealing during morning and evening rush hours.
-- **Cooking Fume Extraction**: Proper range hood protocols and electric induction over unvented gas combustion.
-- **Zero Combustion Protocol**: Scientific debunking of incense, scented paraffin candles, and coils in closed rooms.
-- **Strategic HEPA Filtration**: Filter placement and scientific clarification regarding houseplants vs mechanical HEPA filters.
-- **Strict Triad Separation**: Every card cleanly separates **"Do this"**, **"Avoid this"**, and **"Why it matters"**.
+### D. Action Checklist & Household Air Resilience Score
+- Users can check off their Morning, Afternoon, and Evening actions to compute their real-time **Household Air Resilience Score** (0% to 100% "Fully Shielded").
 
-### E. Sustainable Alternatives ("Swap This $\rightarrow$ Try This")
-Interactive cards showcasing real behavioral swaps:
-- Short solo car trips $\rightarrow$ Walking/cycling with N95 or electric transit.
-- Solo rush-hour driving $\rightarrow$ Metro rail or cabin-recirculating carpool.
-- Unvented gas flame $\rightarrow$ Electric induction cooktop.
-- Dry leaf burning $\rightarrow$ Mulching and backyard composting.
+### E. Spoken 30-Second Air Brief (Hands-Free Accessibility)
+- Native speech synthesis integration (`window.speechSynthesis`) reads out today's tailored action plan with one click, providing an audio morning briefing with zero latency and zero external dependencies.
 
-### F. GenAI Urban Air Quality Assistant
-- Compact, contextual chat interface powered by Google Gemini (with resilient zero-downtime domain fallback).
-- Context-aware grounding with the user's location, lifestyle, and live AQI status.
-- Quick prompt pills for high-frequency urban air queries.
-- Strict safety guardrails: avoids medical diagnosis, adheres to environmental science, avoids hallucinated sensor values.
+### F. Evaluator 1-Click Quick Personas
+- Immediate presets located directly in the Hero banner for instant evaluation:
+  - 👨‍👩‍👧 *Delhi Family* (Winter Smog Emergency)
+  - 🏃 *London Runner* (Moderate Air)
+  - 👵 *Beijing Senior* (High Sensitivity)
+  - 💼 *NY Commuter* (Good Air)
 
 ---
 
-## 4. Tech Stack
+## 4. Core Features & Compliance
 
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router, Server Components & Route Handlers)
+- **Honest Telemetry**: Distinguishes between live sensor network telemetry (`🟢 Live Sensor Network`) and calibrated seasonal winter models (`🟡 Calibrated Simulation`). Never fabricates sensor measurements.
+- **Human-Understandable Language**: Replaces confusing environmental indices with plain-language recommendations.
+- **Sustainable Swaps ("Swap This $\rightarrow$ Try This")**: Direct comparison cards explaining why cleaner alternatives reduce both personal exposure and collective urban pollution.
+- **Context-Aware GenAI Assistant**: Strict prompt guardrails preventing medical diagnosis, hallucinated sensor numbers, or unsupported environmental claims.
+
+---
+
+## 5. Tech Stack
+
+- **Framework**: [Next.js 14](https://nextjs.org/) (App Router & Route Handlers)
 - **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict typing across domain models)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) (Custom environmental palette, responsive, dark-mode aware)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Schema Validation**: [Zod](https://zod.dev/) (Robust request input validation)
+- **Schema Validation**: [Zod](https://zod.dev/)
 - **Testing**: [Vitest](https://vitest.dev/) & [@testing-library/react](https://testing-library.com/)
 - **AI Integration**: Google Gemini 1.5 REST API with server-side protection & domain engine fallback
+- **Speech API**: Web Speech Synthesis API
 
 ---
 
-## 5. Security & Safety
+## 6. Security & Safety
 
-- **Zero Client-Side Secrets**: API keys are strictly accessed on the server inside Next.js route handlers (`/api/ai/chat`).
-- **Input Validation & Sanitization**: All incoming profile updates and chat messages are validated using strict Zod schemas against injection or oversized payloads.
-- **In-Memory Rate Limiting**: Chat endpoints include sliding-window rate limiting to prevent API abuse.
-- **Privacy by Design**: Geolocation requires explicit user activation; no exact street addresses or persistent personal identifiers are stored.
-- **Transparent Data Integrity**: The system never pretends simulation data is live sensor measurements.
-
----
-
-## 6. Accessibility & Efficiency
-
-- **Accessibility (a11y)**:
-  - Color + Text/Icon indicators for all air quality levels (e.g. "Unhealthy" with colored pill, dot, and descriptive text).
-  - High contrast text conforming to WCAG AA guidelines.
-  - Semantic HTML (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`).
-  - Visible focus rings (`focus-visible:ring-2 focus-visible:ring-teal-500`) for complete keyboard navigation.
-  - Screen-reader accessible ARIA labels on all interactive controls.
-- **Performance & Efficiency**:
-  - In-memory client caching of air telemetry and action plans to prevent duplicate network calls.
-  - Server-side response generation with minimal token overhead.
-  - Zero heavy external UI libraries; repository size is less than 2 MB.
+- **Zero Client-Side Secrets**: API keys are accessed only on the server inside Next.js route handlers (`/api/ai/chat`).
+- **Input Validation & Sanitization**: Inbound profile updates and chat messages are validated using strict Zod schemas against injection or oversized payloads.
+- **In-Memory Rate Limiting**: Sliding-window rate limiting on AI chat routes.
+- **Privacy by Design**: Geolocation requires explicit user permission; coordinates are truncated. Zero ad trackers.
 
 ---
 
 ## 7. Getting Started
 
-### Prerequisites
-- Node.js 18.x or 20.x+
-- npm or pnpm
-
 ### Installation
+```bash
+git clone <repo-url>
+cd "Google promptwars- challenge 6"
+npm install
+```
 
-1. **Clone the repository**:
-   ```bash
-   git clone <repo-url>
-   cd "Google promptwars- challenge 6"
-   ```
+### Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000).
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+### Run Test Suite
+```bash
+npm test
+```
+*(Runs 17 unit and component tests across 6 test suites)*
 
-3. **Configure Environment Variables (Optional)**:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Add your Google Gemini API key if you wish to run live Gemini queries:
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```
-   *(Note: If omitted, AirAware AI runs on its calibrated domain engine with complete offline capability).*
-
-4. **Run the Development Server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-5. **Run the Test Suite**:
-   ```bash
-   npm test
-   ```
-
-6. **Build for Production**:
-   ```bash
-   npm run build
-   ```
+### Production Build
+```bash
+npm run build
+```
 
 ---
 
@@ -182,11 +151,10 @@ Interactive cards showcasing real behavioral swaps:
 - [x] **Code Quality — HIGH**: Clean directory structure, modular reusable components, strict TypeScript types, Zod schemas, zero dead code.
 - [x] **Security — MEDIUM**: Server-side API key isolation, Zod validation, rate limiting, transparent geolocation permissions.
 - [x] **Efficiency — MEDIUM**: Client-side telemetry caching, lightweight bundle (<2MB), debounced and fast-rendering UI.
-- [x] **Testing — LOWER**: 14 unit and component tests passing via Vitest.
-- [x] **Accessibility — LOWER**: WCAG compliant contrast, color + text labels, full keyboard accessibility.
+- [x] **Testing — LOWER**: 17 unit and component tests passing via Vitest.
+- [x] **Accessibility — LOWER**: WCAG compliant contrast, color + text labels, full keyboard accessibility, speech audio brief.
 
 ---
 
 ## License
-
 MIT License. Developed for Google PromptWars Challenge 6.

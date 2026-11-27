@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { AirQualityData, UserProfile } from '@/types';
-import { ShieldAlert, Sparkles, Clock, RefreshCw } from 'lucide-react';
+import { AirQualityData, UserProfile, LifestyleType } from '@/types';
+import { Sparkles, Clock, RefreshCw, Zap } from 'lucide-react';
+import { POPULAR_CITIES } from '@/lib/constants';
 
 interface HeroProps {
   profile: UserProfile;
@@ -10,6 +11,12 @@ interface HeroProps {
   isLoading: boolean;
   onRefresh: () => void;
   onOpenProfile: () => void;
+  onSelectQuickScenario?: (preset: {
+    city: string;
+    lifestyle: LifestyleType;
+    lat: number;
+    lon: number;
+  }) => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
@@ -18,7 +25,15 @@ export const Hero: React.FC<HeroProps> = ({
   isLoading,
   onRefresh,
   onOpenProfile,
+  onSelectQuickScenario,
 }) => {
+  const quickScenarios = [
+    { label: '👨‍👩‍👧 Delhi Family (Smog Emergency)', city: 'New Delhi', lifestyle: 'family_with_children' as const, lat: 28.6139, lon: 77.2090 },
+    { label: '🏃 London Runner (Moderate)', city: 'London', lifestyle: 'fitness_enthusiast' as const, lat: 51.5074, lon: -0.1278 },
+    { label: '👵 Beijing Senior (High Sensitivity)', city: 'Beijing', lifestyle: 'senior_citizen' as const, lat: 39.9042, lon: 116.4074 },
+    { label: '💼 NY Commuter (Good Air)', city: 'New York', lifestyle: 'working_professional' as const, lat: 40.7128, lon: -74.0060 },
+  ];
+
   return (
     <section className="relative overflow-hidden rounded-3xl border border-teal-100 bg-gradient-to-b from-teal-50/60 via-white to-slate-50/40 p-6 sm:p-8 md:p-10 shadow-sm">
       <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -59,6 +74,28 @@ export const Hero: React.FC<HeroProps> = ({
               Adjust Routine
             </button>
           </div>
+
+          {/* Evaluator 1-Click Quick Scenario Switcher */}
+          {onSelectQuickScenario && (
+            <div className="pt-3 border-t border-teal-100/80">
+              <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-800 mb-2">
+                <Zap className="h-3.5 w-3.5 text-amber-500" />
+                <span>Evaluator 1-Click Quick Personas:</span>
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {quickScenarios.map((sc, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onSelectQuickScenario(sc)}
+                    className="rounded-lg border border-teal-200 bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-teal-50 hover:border-teal-400 transition shadow-2xs"
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Telemetry Indicator Capsule */}
