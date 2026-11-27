@@ -30,10 +30,17 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ profile, airQuality })
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const chatEndRef = useRef<HTMLDivElement>(null);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
   }, [messages, isLoading]);
 
   const handleSendMessage = async (textToSend?: string) => {
@@ -136,6 +143,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ profile, airQuality })
 
       {/* Chat Messages Box */}
       <div 
+        ref={chatContainerRef}
         className="h-80 overflow-y-auto rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3.5 shadow-inner"
         role="log"
         aria-live="polite"
@@ -191,8 +199,6 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ profile, airQuality })
             <span>{errorMsg}</span>
           </div>
         )}
-
-        <div ref={chatEndRef} />
       </div>
 
       {/* Input Field */}

@@ -65,6 +65,11 @@ export default function HomePage() {
     }
   }, []);
 
+  // Ensure default launcher view is at the very top of the page on first load
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
   // Initial load
   useEffect(() => {
     async function init() {
