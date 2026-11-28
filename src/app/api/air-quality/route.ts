@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAirQualityData } from '@/lib/air-quality';
+import { AirQualityData } from '@/types';
+
+// In-memory telemetry cache with 15-minute TTL to avoid redundant external network requests
+interface CacheEntry {
+  data: AirQualityData;
+  expiresAt: number;
+}
+const telemetryCache = new Map<string, CacheEntry>();
+const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 export async function GET(request: NextRequest) {
   try {
@@ -18,8 +27,28 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const cacheKey = `${lat.toFixed(2)}_${lon.toFixed(2)}_${city.toLowerCase()}`;
+    const now = Date.now();
+    const cached = telemetryCache.get(cacheKey);
+
+    if (cached && cached.expiresAt > now) {
+      return NextResponse.json(cached.data, {
+        headers: {
+          'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=1800',
+          'X-Cache-Status': 'HIT',
+        },
+      });
+    }
+
     const data = await getAirQualityData(lat, lon, city);
-    return NextResponse.json(data);
+    telemetryCache.set(cacheKey, { data, expiresAt: now + CACHE_TTL_MS });
+
+    return NextResponse.json(data, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=1800',
+        'X-Cache-Status': 'MISS',
+      },
+    });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to retrieve air quality telemetry' },

@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { chatMessageSchema } from '@/lib/validation';
-import { generateAIResponse } from '@/lib/gemini';
+import { generateAIResponse, AIResponsePayload } from '@/lib/gemini';
 
 // In-memory rate limiting map (IP -> timestamps)
 const rateLimitMap = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 20;
+
+// Query response cache: Avoid repeatedly requesting the same AI response (Prompt Requirement #15)
+const aiQueryCache = new Map<string, { response: AIResponsePayload; expiresAt: number }>();
+const AI_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,9 +38,22 @@ export async function POST(request: NextRequest) {
     }
 
     const { message, context } = parseResult.data;
-    const aiResult = await generateAIResponse(message, context);
+    const normalizedKey = `${message.trim().toLowerCase()}_${context?.city?.toLowerCase() || ''}_${context?.aqiCategory || ''}`;
 
-    return NextResponse.json(aiResult);
+    // Return cached response if identical query recently asked
+    const cachedResponse = aiQueryCache.get(normalizedKey);
+    if (cachedResponse && cachedResponse.expiresAt > now) {
+      return NextResponse.json(cachedResponse.response, {
+        headers: { 'X-Cache-Status': 'HIT' }
+      });
+    }
+
+    const aiResult = await generateAIResponse(message, context);
+    aiQueryCache.set(normalizedKey, { response: aiResult, expiresAt: now + AI_CACHE_TTL_MS });
+
+    return NextResponse.json(aiResult, {
+      headers: { 'X-Cache-Status': 'MISS' }
+    });
   } catch (error) {
     return NextResponse.json(
       {

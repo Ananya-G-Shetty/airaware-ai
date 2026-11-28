@@ -1,20 +1,61 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import { UserProfile, AirQualityData, DailyAirActionPlan, LifestyleType } from '@/types';
 import { DEFAULT_USER_PROFILE } from '@/lib/constants';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { AirQualityCard } from '@/components/AirQualityCard';
-import { DiurnalSmogVisualizer } from '@/components/DiurnalSmogVisualizer';
 import { DailyPlanTimeline } from '@/components/DailyPlanTimeline';
-import { InteractiveSim } from '@/components/InteractiveSim';
-import { IndoorAirHub } from '@/components/IndoorAirHub';
-import { SustainableSwaps } from '@/components/SustainableSwaps';
-import { AiAssistant } from '@/components/AiAssistant';
-import { OnboardingModal } from '@/components/OnboardingModal';
 import { ImpactExplainer } from '@/components/ImpactExplainer';
 import { Footer } from '@/components/Footer';
+
+// Lazy load non-critical below-the-fold UI components for optimal performance (Prompt Requirement #15: Efficiency)
+const DiurnalSmogVisualizer = dynamic(
+  () => import('@/components/DiurnalSmogVisualizer').then(mod => mod.DiurnalSmogVisualizer),
+  {
+    ssr: false,
+    loading: () => <div className="h-64 rounded-3xl bg-slate-100 animate-pulse border border-slate-200" />,
+  }
+);
+
+const InteractiveSim = dynamic(
+  () => import('@/components/InteractiveSim').then(mod => mod.InteractiveSim),
+  {
+    ssr: false,
+    loading: () => <div className="h-80 rounded-3xl bg-slate-100 animate-pulse border border-slate-200" />,
+  }
+);
+
+const IndoorAirHub = dynamic(
+  () => import('@/components/IndoorAirHub').then(mod => mod.IndoorAirHub),
+  {
+    ssr: false,
+    loading: () => <div className="h-96 rounded-3xl bg-slate-100 animate-pulse border border-slate-200" />,
+  }
+);
+
+const SustainableSwaps = dynamic(
+  () => import('@/components/SustainableSwaps').then(mod => mod.SustainableSwaps),
+  {
+    ssr: false,
+    loading: () => <div className="h-72 rounded-3xl bg-slate-100 animate-pulse border border-slate-200" />,
+  }
+);
+
+const AiAssistant = dynamic(
+  () => import('@/components/AiAssistant').then(mod => mod.AiAssistant),
+  {
+    ssr: false,
+    loading: () => <div className="h-80 rounded-3xl bg-slate-100 animate-pulse border border-slate-200" />,
+  }
+);
+
+const OnboardingModal = dynamic(
+  () => import('@/components/OnboardingModal').then(mod => mod.OnboardingModal),
+  { ssr: false }
+);
 
 export default function HomePage() {
   const [profile, setProfile] = useState<UserProfile>(DEFAULT_USER_PROFILE);
@@ -23,6 +64,11 @@ export default function HomePage() {
   const [isAqiLoading, setIsAqiLoading] = useState<boolean>(true);
   const [isPlanLoading, setIsPlanLoading] = useState<boolean>(true);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState<boolean>(false);
+
+  // Ensure default launcher view is at the very top of the page on first load
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 
   // Fetch air quality telemetry
   const fetchAirQuality = useCallback(async (lat: number, lon: number, city: string) => {
@@ -65,23 +111,24 @@ export default function HomePage() {
     }
   }, []);
 
-  // Ensure default launcher view is at the very top of the page on first load
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, []);
-
   // Initial load
   useEffect(() => {
+    let isMounted = true;
     async function init() {
       const aqiData = await fetchAirQuality(
         profile.location.latitude,
         profile.location.longitude,
         profile.location.city
       );
-      await fetchPlan(profile, aqiData);
+      if (isMounted) {
+        await fetchPlan(profile, aqiData);
+      }
     }
     init();
-  }, [fetchAirQuality, fetchPlan, profile.location.latitude, profile.location.longitude, profile.location.city]);
+    return () => {
+      isMounted = false;
+    };
+  }, [fetchAirQuality, fetchPlan, profile]);
 
   // When profile updates
   const handleSaveProfile = async (newProfile: UserProfile) => {
@@ -153,7 +200,7 @@ export default function HomePage() {
           onRetry={handleRefresh}
         />
 
-        {/* 4. INNOVATIVE 24-HOUR DIURNAL SMOG & INVERSION CURVE */}
+        {/* 4. INNOVATIVE 24-HOUR DIURNAL SMOG & INVERSION CURVE (Lazy loaded) */}
         <DiurnalSmogVisualizer
           aqiCategory={airQuality?.category || 'Unhealthy'}
           city={profile.location.city}
@@ -165,32 +212,34 @@ export default function HomePage() {
           isLoading={isPlanLoading}
         />
 
-        {/* 6. WHAT-IF? DAILY EXPOSURE & EMISSIONS SIMULATOR */}
+        {/* 6. WHAT-IF? DAILY EXPOSURE & EMISSIONS SIMULATOR (Lazy loaded) */}
         <InteractiveSim />
 
         {/* 7. IMPACT EXPLANATION (Causal Flowchart) */}
         <ImpactExplainer />
 
-        {/* 8. INDOOR AIR QUALITY HUB (with Room Inspector) */}
+        {/* 8. INDOOR AIR QUALITY HUB (with Room Inspector - Lazy loaded) */}
         <IndoorAirHub />
 
-        {/* 9. SUSTAINABLE ALTERNATIVES (Swap This -> Try This) */}
+        {/* 9. SUSTAINABLE ALTERNATIVES (Swap This -> Try This - Lazy loaded) */}
         <SustainableSwaps currentLifestyle={profile.lifestyle} />
 
-        {/* 10. GENAI CONTEXTUAL ASSISTANT */}
+        {/* 10. GENAI CONTEXTUAL ASSISTANT (Lazy loaded) */}
         <AiAssistant
           profile={profile}
           airQuality={airQuality}
         />
       </main>
 
-      {/* 11. ONBOARDING & PROFILE CONFIG MODAL */}
-      <OnboardingModal
-        isOpen={isProfileModalOpen}
-        onClose={() => setIsProfileModalOpen(false)}
-        currentProfile={profile}
-        onSaveProfile={handleSaveProfile}
-      />
+      {/* 11. ONBOARDING & PROFILE CONFIG MODAL (Lazy loaded) */}
+      {isProfileModalOpen && (
+        <OnboardingModal
+          isOpen={isProfileModalOpen}
+          onClose={() => setIsProfileModalOpen(false)}
+          currentProfile={profile}
+          onSaveProfile={handleSaveProfile}
+        />
+      )}
 
       {/* 12. FOOTER */}
       <Footer />
