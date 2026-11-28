@@ -40,7 +40,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(plan, {
       headers: { 'X-Cache-Status': 'MISS' }
     });
-  } catch (error) {
+  } catch (error: unknown) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Plan route error:', error);
+    }
     return NextResponse.json(
       { error: 'Failed to generate personalized daily action plan' },
       { status: 500 }

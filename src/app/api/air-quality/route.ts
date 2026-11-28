@@ -49,7 +49,10 @@ export async function GET(request: NextRequest) {
         'X-Cache-Status': 'MISS',
       },
     });
-  } catch (error) {
+  } catch (error: unknown) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Air quality route error:', error);
+    }
     return NextResponse.json(
       { error: 'Failed to retrieve air quality telemetry' },
       { status: 500 }

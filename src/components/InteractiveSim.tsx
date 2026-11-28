@@ -1,13 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sliders, Sparkles, ShieldCheck, TrendingDown, ArrowRight, Leaf } from 'lucide-react';
+import { Sliders, ShieldCheck, Leaf } from 'lucide-react';
+
+type CommuteChoice = 'solo_car' | 'metro_bus' | 'carpool' | 'walk_bike';
+type ExerciseTiming = 'dawn_run' | 'midday_walk' | 'indoor_workout';
+type CookingChoice = 'gas_unvented' | 'gas_vented' | 'induction';
+type WindowChoice = 'dawn_open' | 'midday_open' | 'sealed_hepa';
 
 export const InteractiveSim: React.FC = () => {
-  const [commuteChoice, setCommuteChoice] = useState<'solo_car' | 'metro_bus' | 'carpool' | 'walk_bike'>('metro_bus');
-  const [exerciseTiming, setExerciseTiming] = useState<'dawn_run' | 'midday_walk' | 'indoor_workout'>('indoor_workout');
-  const [cookingChoice, setCookingChoice] = useState<'gas_unvented' | 'gas_vented' | 'induction'>('induction');
-  const [windowChoice, setWindowChoice] = useState<'dawn_open' | 'midday_open' | 'sealed_hepa'>('sealed_hepa');
+  const [commuteChoice, setCommuteChoice] = useState<CommuteChoice>('metro_bus');
+  const [exerciseTiming, setExerciseTiming] = useState<ExerciseTiming>('indoor_workout');
+  const [cookingChoice, setCookingChoice] = useState<CookingChoice>('induction');
+  const [windowChoice, setWindowChoice] = useState<WindowChoice>('sealed_hepa');
 
   // Calculate dynamic impact scores based on scientific aerosol mechanics
   let personalExposureReduction = 0;
@@ -62,6 +67,31 @@ export const InteractiveSim: React.FC = () => {
   const finalExposureScore = Math.min(95, Math.max(5, personalExposureReduction));
   const finalEmissionsScore = Math.min(100, Math.max(0, communityEmissionsCut));
 
+  const commuteOptions: { id: CommuteChoice; label: string }[] = [
+    { id: 'solo_car', label: 'Solo Car' },
+    { id: 'carpool', label: 'Carpool' },
+    { id: 'metro_bus', label: 'Metro / Rail' },
+    { id: 'walk_bike', label: 'Masked Walk' },
+  ];
+
+  const exerciseOptions: { id: ExerciseTiming; label: string }[] = [
+    { id: 'dawn_run', label: '7 AM Road Jog' },
+    { id: 'midday_walk', label: '2 PM Park Walk' },
+    { id: 'indoor_workout', label: 'Indoor Circuit' },
+  ];
+
+  const cookingOptions: { id: CookingChoice; label: string }[] = [
+    { id: 'gas_unvented', label: 'Gas (No Fan)' },
+    { id: 'gas_vented', label: 'Gas + Exhaust' },
+    { id: 'induction', label: 'Induction Plate' },
+  ];
+
+  const windowOptions: { id: WindowChoice; label: string }[] = [
+    { id: 'dawn_open', label: 'Dawn Open' },
+    { id: 'midday_open', label: '2 PM Solar Airing' },
+    { id: 'sealed_hepa', label: 'Sealed + HEPA' },
+  ];
+
   return (
     <section 
       aria-label="Interactive Air Exposure & Emissions Simulator"
@@ -97,15 +127,10 @@ export const InteractiveSim: React.FC = () => {
               1. Commute Choice
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { id: 'solo_car', label: 'Solo Car' },
-                { id: 'carpool', label: 'Carpool' },
-                { id: 'metro_bus', label: 'Metro / Rail' },
-                { id: 'walk_bike', label: 'Masked Walk' },
-              ].map(opt => (
+              {commuteOptions.map(opt => (
                 <button
                   key={opt.id}
-                  onClick={() => setCommuteChoice(opt.id as any)}
+                  onClick={() => setCommuteChoice(opt.id)}
                   className={`rounded-xl py-2 px-2 text-xs font-semibold transition border text-center ${
                     commuteChoice === opt.id
                       ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
@@ -124,14 +149,10 @@ export const InteractiveSim: React.FC = () => {
               2. Physical Exercise Habit
             </span>
             <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'dawn_run', label: '7 AM Road Jog' },
-                { id: 'midday_walk', label: '2 PM Park Walk' },
-                { id: 'indoor_workout', label: 'Indoor Circuit' },
-              ].map(opt => (
+              {exerciseOptions.map(opt => (
                 <button
                   key={opt.id}
-                  onClick={() => setExerciseTiming(opt.id as any)}
+                  onClick={() => setExerciseTiming(opt.id)}
                   className={`rounded-xl py-2 px-2 text-xs font-semibold transition border text-center ${
                     exerciseTiming === opt.id
                       ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
@@ -150,14 +171,10 @@ export const InteractiveSim: React.FC = () => {
               3. Kitchen Energy & Ventilation
             </span>
             <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'gas_unvented', label: 'Gas (No Fan)' },
-                { id: 'gas_vented', label: 'Gas + Exhaust' },
-                { id: 'induction', label: 'Induction Plate' },
-              ].map(opt => (
+              {cookingOptions.map(opt => (
                 <button
                   key={opt.id}
-                  onClick={() => setCookingChoice(opt.id as any)}
+                  onClick={() => setCookingChoice(opt.id)}
                   className={`rounded-xl py-2 px-2 text-xs font-semibold transition border text-center ${
                     cookingChoice === opt.id
                       ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
@@ -176,14 +193,10 @@ export const InteractiveSim: React.FC = () => {
               4. Window Management
             </span>
             <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'dawn_open', label: 'Dawn Open' },
-                { id: 'midday_open', label: '2 PM Solar Airing' },
-                { id: 'sealed_hepa', label: 'Sealed + HEPA' },
-              ].map(opt => (
+              {windowOptions.map(opt => (
                 <button
                   key={opt.id}
-                  onClick={() => setWindowChoice(opt.id as any)}
+                  onClick={() => setWindowChoice(opt.id)}
                   className={`rounded-xl py-2 px-2 text-xs font-semibold transition border text-center ${
                     windowChoice === opt.id
                       ? 'bg-teal-700 text-white border-teal-700 shadow-xs'

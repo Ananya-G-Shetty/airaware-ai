@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { UserProfile, LifestyleType, UserLocation } from '@/types';
+import { UserProfile, UserLocation, DailyRoutine } from '@/types';
 import { POPULAR_CITIES, LIFESTYLE_OPTIONS } from '@/lib/constants';
 import { X, MapPin, Navigation, Shield, Check, AlertCircle } from 'lucide-react';
 
@@ -200,7 +200,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   value={formData.routine.transportMode}
                   onChange={(e) => setFormData(prev => ({
                     ...prev,
-                    routine: { ...prev.routine, transportMode: e.target.value as any }
+                    routine: { ...prev.routine, transportMode: e.target.value as DailyRoutine['transportMode'] }
                   }))}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
                 >
@@ -221,7 +221,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   value={formData.routine.outdoorActivity}
                   onChange={(e) => setFormData(prev => ({
                     ...prev,
-                    routine: { ...prev.routine, outdoorActivity: e.target.value as any }
+                    routine: { ...prev.routine, outdoorActivity: e.target.value as DailyRoutine['outdoorActivity'] }
                   }))}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
                 >
@@ -241,7 +241,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   value={formData.routine.cookingHabit}
                   onChange={(e) => setFormData(prev => ({
                     ...prev,
-                    routine: { ...prev.routine, cookingHabit: e.target.value as any }
+                    routine: { ...prev.routine, cookingHabit: e.target.value as DailyRoutine['cookingHabit'] }
                   }))}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-800"
                 >

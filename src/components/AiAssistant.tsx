@@ -91,8 +91,12 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({ profile, airQuality })
       };
 
       setMessages(prev => [...prev, assistantMsg]);
-    } catch (err: any) {
-      setErrorMsg('AirAware AI is temporarily unavailable. Your saved daily recommendations are still active.');
+    } catch (err: unknown) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'AirAware AI is temporarily unavailable. Your saved daily recommendations are still active.'
+      );
     } finally {
       setIsLoading(false);
     }

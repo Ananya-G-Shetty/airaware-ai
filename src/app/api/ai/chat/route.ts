@@ -54,7 +54,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(aiResult, {
       headers: { 'X-Cache-Status': 'MISS' }
     });
-  } catch (error) {
+  } catch (error: unknown) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error('AI chat route error:', error);
+    }
     return NextResponse.json(
       {
         error: 'AirAware AI is temporarily unavailable. Your saved daily recommendations are still active.',

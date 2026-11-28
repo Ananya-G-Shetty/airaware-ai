@@ -201,8 +201,11 @@ export async function getAirQualityData(
         };
       }
     }
-  } catch {
-    // Graceful fallback to calibrated seasonal estimate
+  } catch (error: unknown) {
+    // Graceful fallback to calibrated seasonal estimate when sensor telemetry network is unreachable
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('Telemetry network unreachable, activating calibrated seasonal baseline:', error);
+    }
   }
 
   // Realistic calibrated fallback based on geography/latitude (e.g. North Indian plains winter smog vs coastal)

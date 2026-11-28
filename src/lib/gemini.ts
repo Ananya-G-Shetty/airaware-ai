@@ -69,8 +69,11 @@ export async function generateAIResponse(
           };
         }
       }
-    } catch {
-      // Fallback gracefully below
+    } catch (error: unknown) {
+      // Fallback gracefully to domain-grounded response engine
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Gemini endpoint unreachable, activating domain fallback:', error);
+      }
     }
   }
 

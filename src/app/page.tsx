@@ -80,8 +80,10 @@ export default function HomePage() {
         setAirQuality(data);
         return data;
       }
-    } catch {
-      // Fallback handled in API
+    } catch (error: unknown) {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Air quality fetch error:', error);
+      }
     } finally {
       setIsAqiLoading(false);
     }
@@ -104,8 +106,10 @@ export default function HomePage() {
         const data = await res.json();
         setPlan(data);
       }
-    } catch {
-      // Fallback
+    } catch (error: unknown) {
+      if (process.env.NODE_ENV === 'development') {
+        console.warn('Plan fetch error:', error);
+      }
     } finally {
       setIsPlanLoading(false);
     }
@@ -130,24 +134,24 @@ export default function HomePage() {
     };
   }, [fetchAirQuality, fetchPlan, profile]);
 
+  // Centralized telemetry and plan synchronization helper (eliminates duplicated logic)
+  const syncDashboardData = useCallback(async (targetProfile: UserProfile) => {
+    const aqiData = await fetchAirQuality(
+      targetProfile.location.latitude,
+      targetProfile.location.longitude,
+      targetProfile.location.city
+    );
+    await fetchPlan(targetProfile, aqiData);
+  }, [fetchAirQuality, fetchPlan]);
+
   // When profile updates
   const handleSaveProfile = async (newProfile: UserProfile) => {
     setProfile(newProfile);
-    const aqiData = await fetchAirQuality(
-      newProfile.location.latitude,
-      newProfile.location.longitude,
-      newProfile.location.city
-    );
-    await fetchPlan(newProfile, aqiData);
+    await syncDashboardData(newProfile);
   };
 
   const handleRefresh = async () => {
-    const aqiData = await fetchAirQuality(
-      profile.location.latitude,
-      profile.location.longitude,
-      profile.location.city
-    );
-    await fetchPlan(profile, aqiData);
+    await syncDashboardData(profile);
   };
 
   // Evaluator 1-click Quick Scenario switcher
@@ -169,8 +173,7 @@ export default function HomePage() {
       },
     };
     setProfile(updatedProfile);
-    const aqiData = await fetchAirQuality(preset.lat, preset.lon, preset.city);
-    await fetchPlan(updatedProfile, aqiData);
+    await syncDashboardData(updatedProfile);
   };
 
   return (
